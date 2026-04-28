@@ -1,0 +1,67 @@
+name: FarconNFC
+options:
+  bundleIdPrefix: app.farcon
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+  schemePathPrefix: ""
+
+schemes:
+  FarconNFC:
+    build:
+      targets:
+        FarconNFC: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  FarconNFC:
+    type: application
+    platform: iOS
+    sources:
+      - path: FarconNFC
+        excludes:
+          - "Info.plist"
+          - "FarconNFC.entitlements"
+    info:
+      path: FarconNFC/Info.plist
+      properties:
+        CFBundleDisplayName: Farcon NFC
+        NFCReaderUsageDescription: Write Farcon attendee cards
+        UIRequiredDeviceCapabilities:
+          - arm64
+          - nfc
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UILaunchScreen:
+          UIColorName: ""
+    entitlements:
+      path: FarconNFC/FarconNFC.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats:
+          - NDEF
+          - TAG
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.farcon.FarconNFC
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: FarconNFC/FarconNFC.entitlements
+        ENABLE_PREVIEWS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: FarconNFC/Info.plist
